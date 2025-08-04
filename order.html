@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Online - Beirut Chicken</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f0e3;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #053e1d;
+    }
+
+    .order-form {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .menu-item {
+      margin-bottom: 20px;
+    }
+
+    .menu-item label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .menu-item input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    #orderBtn {
+      margin-top: 30px;
+      width: 100%;
+      background: #053e1d;
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #orderBtn:hover {
+      background: #062e15;
+    }
+    form div {
+    margin-bottom: 12px;
+  }
+  input[type="number"] {
+    width: 60px;
+  }
+  </style>
+</head>
+<body>
+
+  <section class="order-section">
+  <h2>Order Online</h2>
+<form id="orderForm">
+  <div class="order-item">
+    <label>فروج (16 IQD):</label>
+    <input type="number" id="item1" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>نصف فروج (8.5 IQD):</label>
+    <input type="number" id="item2" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>سندويش بيروت (4.5 IQD):</label>
+    <input type="number" id="item3" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>سندويش طاووق (4.5 IQD):</label>
+    <input type="number" id="item4" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>سندويش طاووق ملغوم (5.5 IQD):</label>
+    <input type="number" id="item5" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>طبق طاووق(8 IQD):</label>
+    <input type="number" id="item6" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>طبق أجنحة كبير(10 IQD):</label>
+    <input type="number" id="item7" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>طبق أجنحة صغير</label>(6 IQD):</label>
+    <input type="number" id="item8" value="0" min="0">
+  </div>
+  <div class="order-item">
+  <label>عصا طبل</label>(9 IQD):</label>
+    <input type="number" id="item9" value="0" min="0">
+  </div>
+  <div class="order-item">
+    <label>مشروبات غازية (0.75 IQD):</label>
+    <input type="number" id="item10" value="0" min="0">
+  </div>
+
+
+  <div class="total-container">
+  <p><strong>Total: <span id="total">0</span> IQD</strong></p>
+</div>
+  <button type="button" id="orderBtn">Order on WhatsApp</button>
+</form>
+</section>
+
+<script>
+  const prices = {
+    item1: 16,
+    item2: 8.5,
+    item3: 4.5,
+    item4: 4.5,
+    item5: 5.5,
+    item6: 8,
+    item7: 10,
+    item8: 6,
+    item9: 9,
+    item10: 0.75
+  };
+
+  function calculateTotal() {
+    let total = 0;
+    for (let key in prices) {
+      const qty = parseInt(document.getElementById(key).value) || 0;
+      total += qty * prices[key];
+    }
+    document.getElementById("total").textContent = total;
+    return total;
+  }
+
+  // Update total when user changes quantity
+  document.querySelectorAll("input[type='number']").forEach(input => {
+    input.addEventListener("input", calculateTotal);
+  });
+
+  document.getElementById('orderBtn').addEventListener('click', function () {
+    const items = [
+      { id: "item1", name: "فروج" },
+      { id: "item2", name: "نصف فروج" },
+      { id: "item3", name: "سندويش بيروت" },
+      { id: "item4", name: "سندويش طاووق" },
+      { id: "item5", name: "سندويش طاووق ملغوم" },
+      { id: "item6", name: "طبق طاووق" },
+      { id: "item7", name: "طبق أجنحة كبير" },
+      { id: "item8", name: "طبق أجنحة صغير" },
+      { id: "item9", name: "عصا طبل" },
+      { id: "item10", name: "مشروبات غازية" },
+      
+    ];
+
+    let message = "مرحباً! أود طلب:\n";
+    let hasItems = false;
+
+    items.forEach(item => {
+      const qty = parseInt(document.getElementById(item.id).value) || 0;
+      if (qty > 0) {
+        hasItems = true;
+        const price = prices[item.id] * qty;
+        message += `- ${qty}x ${item.name} = ${price} IQD\n`;
+      }
+    });
+
+    if (!hasItems) {
+      alert("يرجى اختيار عنصر واحد على الأقل.");
+      return;
+    }
+
+    const total = calculateTotal();
+    message += `\nالمجموع الكلي: ${total} IQD`;
+
+    const encodedMsg = encodeURIComponent(message);
+    const phone = "96171251694"; // Replace with your number
+    const url = `https://wa.me/${phone}?text=${encodedMsg}`;
+
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
